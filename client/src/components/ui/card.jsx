@@ -1,0 +1,33 @@
+import { forwardRef } from 'react';
+import { cn } from '@/lib/utils';
+
+const Card = forwardRef(({ className, glass = true, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cn(
+      'rounded-xl border border-border text-foreground',
+      glass ? 'glass' : 'bg-card-solid',
+      className
+    )}
+    {...props}
+  />
+));
+Card.displayName = 'Card';
+
+const CardHeader = ({ className, ...props }) => (
+  <div className={cn('flex flex-col gap-1.5 p-5', className)} {...props} />
+);
+const CardTitle = ({ className, ...props }) => (
+  <h3 className={cn('font-semibold tracking-tight text-base', className)} {...props} />
+);
+const CardDescription = ({ className, ...props }) => (
+  <p className={cn('text-sm text-muted-foreground', className)} {...props} />
+);
+const CardContent = ({ className, ...props }) => (
+  <div className={cn('p-5 pt-0', className)} {...props} />
+);
+const CardFooter = ({ className, ...props }) => (
+  <div className={cn('flex items-center p-5 pt-0', className)} {...props} />
+);
+
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter };
